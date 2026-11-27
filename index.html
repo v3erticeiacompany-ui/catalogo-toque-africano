@@ -239,22 +239,26 @@
   const zap = (msg) => `https://wa.me/${loja.whatsapp}?text=${encodeURIComponent(msg)}`;
   const peca = (k) => pecas.find((p) => p.chave === k);
   const selPecas = () => sel.map(peca).filter(Boolean);
-  const linkFotos = (ps) => `${BASE}ver.html#${ps.map((p) => p.chave).join(",")}`;
 
-  // Uma peça: vai o link directo da foto, para o WhatsApp mostrar a imagem na conversa
-  const msgUma = (p) => `Olá, ${loja.nome}! Gostei desta peça do vosso catálogo:\n\n${p.nome} — ref. ${p.ref}\n${foto(p.caminho)}\n\nGostava de saber o orçamento.`;
-  // Várias peças: lista com referências + uma página com todas as fotos escolhidas
+  // Mensagem organizada: cada peça com categoria, referência e o seu próprio link
+  const linkPeca = (p) => `${BASE}ver.html#${p.chave}`;
+  const rotulo = (p) => {
+    const c = catDe(p.categoria_id);
+    const cat = c?.nome || "";
+    return cat && cat.toLowerCase() !== String(p.nome).toLowerCase() ? `${cat} — ${p.nome}` : (cat || p.nome);
+  };
+  const blocoPeca = (p, i) => `*${i + 1}. ${rotulo(p)}*\nRef.: ${p.ref}\nVer foto: ${linkPeca(p)}`;
+  const montar = (ps, abertura, fecho) =>
+    `Olá, ${loja.nome}!\n${abertura}\n\n${ps.map(blocoPeca).join("\n\n")}\n\n${ps.length > 1 ? `Total: ${ps.length} peças\n` : ""}${fecho}`;
+  const msgUma = (p) => montar([p], "Vi esta peça no vosso catálogo e gostava de saber o orçamento:", "Obrigado!");
   const msgLista = () => {
     const ps = selPecas();
-    if (ps.length === 1) return msgUma(ps[0]);
-    const intro = `Olá, ${loja.nome}! Gostei destas peças do vosso catálogo:`;
-    return `${intro}\n\n${ps.map((p, i) => `${i + 1}. ${p.nome} — ref. ${p.ref}`).join("\n")}\n\nVer as fotos que escolhi:\n${linkFotos(ps)}\n\nGostava de saber o orçamento.`;
+    return montar(ps, ps.length === 1 ? "Vi esta peça no vosso catálogo e gostava de saber o orçamento:" : "Vi estas peças no vosso catálogo e gostava de saber o orçamento:", "Obrigado!");
   };
   const msgVisita = () => {
     const ps = selPecas();
-    let t = `Olá, ${loja.nome}! Gostava de marcar uma visita ao vosso ateliê para ver as peças de perto.`;
-    if (ps.length) t += `\n\nTenho interesse nestas:\n${ps.map((p, i) => `${i + 1}. ${p.nome} — ref. ${p.ref}`).join("\n")}\n\nFotos: ${linkFotos(ps)}`;
-    return t;
+    if (!ps.length) return `Olá, ${loja.nome}!\nGostava de marcar uma visita ao vosso ateliê para ver as peças de perto.\n\nObrigado!`;
+    return montar(ps, "Gostava de marcar uma visita ao vosso ateliê para ver de perto estas peças:", "Que dias e horários têm disponíveis?");
   };
 
   const filhos = (id) => cats.filter((c) => c.pai_id === id);
