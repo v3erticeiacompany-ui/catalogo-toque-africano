@@ -75,6 +75,7 @@
   .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
   .ft{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--areia)}
   .ft img{width:100%;height:100%;object-fit:cover}
+  .ft .num{position:absolute;right:6px;top:6px;background:rgba(255,255,255,.92);color:var(--terra);font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px}
   .ft .capa{position:absolute;left:6px;top:6px;background:var(--terra);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px}
   .ft .acc{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:6px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
   .ft .acc button{color:#fff;font-size:12px;font-weight:700;padding:4px 6px}
@@ -183,7 +184,7 @@
       <label>Fotos</label>
       <div class="fotos" id="edFotos"></div>
       <input type="file" id="edFicheiros" accept="image/*" multiple hidden>
-      <p class="ajuda">A primeira foto é a capa. As fotos são reduzidas automaticamente antes de enviar.</p>
+      <p class="ajuda">Cada foto tem a sua referência (ex.: SOF-002/12): é essa que o cliente envia no WhatsApp. A primeira foto é a capa. As fotos são reduzidas automaticamente antes de enviar.</p>
       <div class="interruptor" id="edAtivoCaixa"><span>Visível no catálogo</span><input type="checkbox" id="edAtivo" checked></div>
       <div class="ed-fundo">
         <button type="submit" class="btn terra largo" id="edGuardar">Guardar</button>
@@ -362,7 +363,7 @@
   function desenharFotosEditor() {
     const ex = edicao ? fotosDe(edicao) : [];
     $("#edFotos").innerHTML =
-      ex.map((f, i) => `<div class="ft"><img src="${foto(f.caminho)}" alt="">${i === 0 ? `<span class="capa">Capa</span>` : ""}
+      ex.map((f, i) => `<div class="ft"><img src="${foto(f.caminho)}" alt="" loading="lazy"><span class="num">${esc(edicao.codigo)}/${f.numero}</span>${i === 0 ? `<span class="capa">Capa</span>` : ""}
         <div class="acc">${i ? `<button type="button" data-capa="${f.id}">★ Capa</button>` : "<span></span>"}<button type="button" data-apagarfoto="${f.id}">Apagar</button></div></div>`).join("") +
       pendentes.map((p, i) => `<div class="ft pendente" id="pend-${i}"><img src="${p.url}" alt="">${!ex.length && i === 0 ? `<span class="capa">Capa</span>` : ""}
         <div class="barra-p"><i></i></div><div class="acc" style="bottom:12px"><span></span><button type="button" data-tirarpend="${i}">Tirar</button></div></div>`).join("") +

@@ -71,11 +71,11 @@
   .cartao{background:#fff;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);text-align:left;display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s;position:relative}
   .cartao:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(15,58,68,.35)}
   .cartao .foto,.cartao .info{display:block;width:100%}
-  .cartao .foto{aspect-ratio:4/5;background:var(--areia);overflow:hidden}
+  .cartao .foto{aspect-ratio:1/1;background:var(--areia);overflow:hidden}
   .cartao .foto img{width:100%;height:100%;object-fit:cover}
-  .cartao .info{padding:11px 12px 13px}
-  .codigo{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--terra)}
-  .cartao .nome{font-size:15px;font-weight:500;margin-top:3px;line-height:1.3}
+  .cartao .info{padding:9px 11px 11px}
+  .codigo{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--terra)}
+  .cartao .nome{font-size:13px;color:var(--cinza);margin-top:2px;line-height:1.3}
   .cartao .nfotos{font-size:12px;color:var(--cinza);margin-top:4px}
   .coracao{position:absolute;top:9px;right:9px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   .coracao svg{width:19px;height:19px;stroke:var(--castanho);fill:none;stroke-width:2}
@@ -107,10 +107,10 @@
     .ficha .galeria{width:58%;flex:none}
     .ficha .detalhe{overflow-y:auto}
   }
-  .galeria{position:relative;background:var(--castanho)}
+  .galeria{position:relative;background:#0B2B33}
   .carrossel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(58vh,560px)}
   .carrossel::-webkit-scrollbar{display:none}
-  .carrossel img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+  .carrossel img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
   @media(min-width:860px){.carrossel{height:92vh;max-height:720px}}
   .contador{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 11px;border-radius:999px}
   .seta{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);display:none;place-items:center;font-size:20px}
@@ -154,7 +154,7 @@
   </div>
   <div class="intro">
     <h1>O nosso <em>catálogo</em></h1>
-    <p>Escolha os modelos de que gosta e peça o orçamento pelo WhatsApp. Tudo é feito por medida: tamanho, tecido e cor à sua escolha.</p>
+    <p>Toque no ♡ das peças de que gosta e envie a sua escolha pelo WhatsApp. Tudo é feito por medida: tamanho, tecido e cor à sua escolha.</p>
   </div>
 </header>
 
@@ -164,7 +164,7 @@
 </nav>
 
 <main>
-  <div class="titulo-sec"><h2 id="tituloSec">Todos os modelos</h2><span id="contagem"></span></div>
+  <div class="titulo-sec"><h2 id="tituloSec">Todas as peças</h2><span id="contagem"></span></div>
   <div class="grelha" id="grelha">
     <div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div>
   </div>
@@ -172,7 +172,7 @@
 <p class="rodape">Toque Africano · Design de interiores · Maputo</p>
 
 <div class="barra" id="barra">
-  <div class="txt"><b id="barraN">0 modelos</b><button class="ver" id="verLista">ver a minha selecção</button></div>
+  <div class="txt"><b id="barraN">0 peças</b><button class="ver" id="verLista">ver a minha escolha</button></div>
   <a class="btn-zap" id="barraZap" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>Pedir orçamento</a>
 </div>
 
@@ -200,11 +200,11 @@
 
 <dialog id="lista" aria-label="A minha selecção">
   <div class="gaveta">
-    <header><h3>A minha selecção</h3><button data-fechar aria-label="Fechar" style="font-size:26px">×</button></header>
+    <header><h3>A minha escolha</h3><button data-fechar aria-label="Fechar" style="font-size:26px">×</button></header>
     <div class="itens" id="itens"></div>
     <footer>
-      <a class="btn-zap" id="listaZap" href="#" target="_blank" rel="noopener">Enviar selecção no WhatsApp</a>
-      <p class="nota">A mensagem já vai pronta com os códigos dos modelos. Só tem de carregar em enviar.</p>
+      <a class="btn-zap" id="listaZap" href="#" target="_blank" rel="noopener">Enviar a minha escolha no WhatsApp</a>
+      <p class="nota">A mensagem já vai pronta com a referência e a foto de cada peça. Só tem de carregar em enviar.</p>
     </footer>
   </div>
 </dialog>
@@ -217,12 +217,14 @@
   const H = { apikey: C.chavePublica };
   const $ = (s) => document.querySelector(s);
   const foto = (c) => `${C.supabaseUrl}/storage/v1/object/public/${C.bucket}/${c}`;
+  const BASE = location.origin + location.pathname.replace(/index\.html$/, "");
   const ZAP_SVG = $("#barraZap svg").outerHTML;
   $("#fZap svg").outerHTML = ZAP_SVG;
 
-  let loja, cats = [], modelos = [], raiz = null, tipo = null, atual = null;
+  let loja, cats = [], modelos = [], pecas = [], raiz = null, tipo = null, lista = [], atual = null;
+  // Selecção = lista de chaves de peça, ex.: "SOF-002.12"
   let sel = [];
-  const chaveSel = "sel-" + C.loja;
+  const chaveSel = "pecas-" + C.loja;
   try { sel = JSON.parse(localStorage.getItem(chaveSel) || "[]"); } catch { sel = []; }
   const gravarSel = () => { try { localStorage.setItem(chaveSel, JSON.stringify(sel)); } catch {} };
 
@@ -234,19 +236,24 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const toast = (t) => { const e = $("#toast"); e.textContent = t; e.classList.add("mostrar"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("mostrar"), 1800); };
 
-  const placeholder = (txt) => "data:image/svg+xml," + encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect width='400' height='500' fill='#E8F2F3'/><g fill='none' stroke='#036879' stroke-width='2' opacity='.6'><circle cx='200' cy='230' r='60'/><circle cx='200' cy='230' r='90'/></g><text x='200' y='380' font-family='sans-serif' font-size='18' fill='#5B7378' text-anchor='middle'>${txt}</text></svg>`);
-
-  const linkModelo = (m) => location.origin + location.pathname + "#m-" + m.codigo;
   const zap = (msg) => `https://wa.me/${loja.whatsapp}?text=${encodeURIComponent(msg)}`;
-  const linhaModelo = (m) => `• ${m.codigo} — ${m.nome}\n  ${linkModelo(m)}`;
-  const msgUm = (m) => `Olá, ${loja.nome}! Vi este modelo no vosso catálogo:\n\n${linhaModelo(m)}\n\nGostava de saber o orçamento.`;
-  const selModelos = () => sel.map((c) => modelos.find((m) => m.codigo === c)).filter(Boolean);
-  const msgLista = () => `${loja.mensagem_intro || `Olá, ${loja.nome}! Vi o vosso catálogo e gostei destes modelos:`}\n\n${selModelos().map(linhaModelo).join("\n")}\n\nGostava de saber o orçamento.`;
+  const peca = (k) => pecas.find((p) => p.chave === k);
+  const selPecas = () => sel.map(peca).filter(Boolean);
+  const linkFotos = (ps) => `${BASE}ver.html#${ps.map((p) => p.chave).join(",")}`;
+
+  // Uma peça: vai o link directo da foto, para o WhatsApp mostrar a imagem na conversa
+  const msgUma = (p) => `Olá, ${loja.nome}! Gostei desta peça do vosso catálogo:\n\n${p.nome} — ref. ${p.ref}\n${foto(p.caminho)}\n\nGostava de saber o orçamento.`;
+  // Várias peças: lista com referências + uma página com todas as fotos escolhidas
+  const msgLista = () => {
+    const ps = selPecas();
+    if (ps.length === 1) return msgUma(ps[0]);
+    const intro = `Olá, ${loja.nome}! Gostei destas peças do vosso catálogo:`;
+    return `${intro}\n\n${ps.map((p, i) => `${i + 1}. ${p.nome} — ref. ${p.ref}`).join("\n")}\n\nVer as fotos que escolhi:\n${linkFotos(ps)}\n\nGostava de saber o orçamento.`;
+  };
   const msgVisita = () => {
-    const ms = selModelos();
-    let t = `Olá, ${loja.nome}! Gostava de marcar uma visita ao vosso ateliê para ver os modelos de perto.`;
-    if (ms.length) t += `\n\nTenho interesse nestes:\n${ms.map((m) => `• ${m.codigo} — ${m.nome}`).join("\n")}`;
+    const ps = selPecas();
+    let t = `Olá, ${loja.nome}! Gostava de marcar uma visita ao vosso ateliê para ver as peças de perto.`;
+    if (ps.length) t += `\n\nTenho interesse nestas:\n${ps.map((p, i) => `${i + 1}. ${p.nome} — ref. ${p.ref}`).join("\n")}\n\nFotos: ${linkFotos(ps)}`;
     return t;
   };
 
@@ -254,90 +261,103 @@
   const raizes = () => cats.filter((c) => !c.pai_id);
   const catDe = (id) => cats.find((c) => c.id === id);
 
-  function filtrados() {
-    if (tipo) return modelos.filter((m) => m.categoria_id === tipo.id);
-    if (raiz) { const ids = new Set([raiz.id, ...filhos(raiz.id).map((c) => c.id)]); return modelos.filter((m) => ids.has(m.categoria_id)); }
-    return modelos;
+  function filtradas() {
+    if (tipo) return pecas.filter((p) => p.categoria_id === tipo.id);
+    if (raiz) { const ids = new Set([raiz.id, ...filhos(raiz.id).map((c) => c.id)]); return pecas.filter((p) => ids.has(p.categoria_id)); }
+    return pecas;
   }
 
   function desenharNav() {
-    const contar = (r) => { const ids = new Set([r.id, ...filhos(r.id).map((c) => c.id)]); return modelos.filter((m) => ids.has(m.categoria_id)).length; };
     $("#faixaCats").innerHTML = `<button class="chip" data-raiz="" aria-pressed="${!raiz}">Tudo</button>` +
-      raizes().map((r) => `<button class="chip" data-raiz="${r.slug}" aria-pressed="${raiz?.id === r.id}">${esc(r.nome)}${contar(r) ? "" : ""}</button>`).join("");
+      raizes().map((r) => `<button class="chip" data-raiz="${r.slug}" aria-pressed="${raiz?.id === r.id}">${esc(r.nome)}</button>`).join("");
     const fs = raiz ? filhos(raiz.id) : [];
     $("#faixaTipos").hidden = !fs.length;
     $("#faixaTipos").innerHTML = fs.length ? `<button class="chip" data-tipo="" aria-pressed="${!tipo}">Todos</button>` +
       fs.map((t) => `<button class="chip" data-tipo="${t.slug}" aria-pressed="${tipo?.id === t.id}">${esc(t.nome)}</button>`).join("") : "";
   }
 
+  const CORACAO = `<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.2 3.2 4.5 6.9 4.5c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 3.7 0 5.9 3.7 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
+
   function desenharGrelha() {
-    const lista = filtrados();
-    $("#tituloSec").textContent = tipo ? tipo.nome : raiz ? raiz.nome : "Todos os modelos";
-    $("#contagem").textContent = lista.length ? `${lista.length} ${lista.length === 1 ? "modelo" : "modelos"}` : "";
+    lista = filtradas();
+    $("#tituloSec").textContent = tipo ? tipo.nome : raiz ? raiz.nome : "Todas as peças";
+    $("#contagem").textContent = lista.length ? `${lista.length} ${lista.length === 1 ? "peça" : "peças"}` : "";
     if (!lista.length) {
-      $("#grelha").innerHTML = `<div class="vazio"><strong>Em breve, novos modelos aqui</strong>Fale connosco no WhatsApp: fazemos por medida o que procura.</div>`;
+      $("#grelha").innerHTML = `<div class="vazio"><strong>Em breve, novas peças aqui</strong>Fale connosco no WhatsApp: fazemos por medida o que procura.</div>`;
       return;
     }
-    $("#grelha").innerHTML = lista.map((m) => {
-      const capa = m.fotos[0] ? foto(m.fotos[0].caminho) : placeholder(m.codigo);
-      const g = sel.includes(m.codigo);
-      return `<article class="cartao">
-        <button class="foto" data-abrir="${m.codigo}" aria-label="Ver ${esc(m.nome)}"><img src="${capa}" alt="${esc(m.nome)}" loading="lazy"></button>
-        <button class="coracao" data-guardar="${m.codigo}" aria-pressed="${g}" aria-label="Guardar na selecção"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.2 3.2 4.5 6.9 4.5c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 3.7 0 5.9 3.7 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg></button>
-        <button class="info" data-abrir="${m.codigo}" style="text-align:left">
-          <div class="codigo">${esc(m.codigo)}</div>
-          <div class="nome">${esc(m.nome)}</div>
-          <div class="nfotos">${m.fotos.length} ${m.fotos.length === 1 ? "foto" : "fotos"}</div>
+    $("#grelha").innerHTML = lista.map((p, i) => `<article class="cartao">
+        <button class="foto" data-abrir="${i}" aria-label="Ver ${esc(p.nome)} ${esc(p.ref)}"><img src="${foto(p.caminho)}" alt="${esc(p.nome)} ${esc(p.ref)}" loading="lazy" decoding="async"></button>
+        <button class="coracao" data-guardar="${p.chave}" aria-pressed="${sel.includes(p.chave)}" aria-label="Escolher esta peça">${CORACAO}</button>
+        <button class="info" data-abrir="${i}" style="text-align:left">
+          <div class="codigo">Ref. ${esc(p.ref)}</div>
+          <div class="nome">${esc(p.nome)}</div>
         </button>
-      </article>`;
-    }).join("");
+      </article>`).join("");
   }
 
   function desenharSel() {
-    const ms = selModelos();
-    sel = ms.map((m) => m.codigo);
-    $("#barra").classList.toggle("mostrar", ms.length > 0);
-    $("#barraN").textContent = `${ms.length} ${ms.length === 1 ? "modelo guardado" : "modelos guardados"}`;
+    const ps = selPecas();
+    sel = ps.map((p) => p.chave);
+    $("#barra").classList.toggle("mostrar", ps.length > 0);
+    $("#barraN").textContent = `${ps.length} ${ps.length === 1 ? "peça escolhida" : "peças escolhidas"}`;
     if (loja) { $("#barraZap").href = zap(msgLista()); $("#listaZap").href = zap(msgLista()); $("#btnVisita").href = zap(msgVisita()); }
-    $("#itens").innerHTML = ms.length ? ms.map((m) => `<div class="item">
-        ${m.fotos[0] ? `<img src="${foto(m.fotos[0].caminho)}" alt="">` : `<div class="sem"></div>`}
-        <div class="t"><span class="codigo">${esc(m.codigo)}</span><b>${esc(m.nome)}</b></div>
-        <button data-tirar="${m.codigo}">Tirar</button></div>`).join("")
-      : `<p class="nota" style="padding:30px 0">Ainda não guardou nenhum modelo.</p>`;
-    if (atual) { const g = sel.includes(atual.codigo); $("#fGuardar").setAttribute("aria-pressed", g); $("#fGuardar").textContent = g ? "♥ Guardado na selecção" : "♡ Guardar na minha selecção"; }
+    $("#itens").innerHTML = ps.length ? ps.map((p) => `<div class="item">
+        <img src="${foto(p.caminho)}" alt="" loading="lazy">
+        <div class="t"><span class="codigo">Ref. ${esc(p.ref)}</span><b>${esc(p.nome)}</b></div>
+        <button data-tirar="${p.chave}">Tirar</button></div>`).join("")
+      : `<p class="nota" style="padding:30px 0">Ainda não escolheu nenhuma peça.</p>`;
+    if (atual) actualizarFicha();
   }
 
-  function alternar(codigo) {
-    const i = sel.indexOf(codigo);
-    if (i >= 0) { sel.splice(i, 1); toast("Retirado da selecção"); } else { sel.push(codigo); toast("Guardado na selecção"); }
+  function alternar(chave) {
+    const i = sel.indexOf(chave);
+    if (i >= 0) { sel.splice(i, 1); toast("Retirada da selecção"); } else { sel.push(chave); toast("Peça escolhida ♥"); }
     gravarSel(); desenharSel();
-    document.querySelectorAll(`[data-guardar="${codigo}"]`).forEach((b) => b.setAttribute("aria-pressed", sel.includes(codigo)));
+    document.querySelectorAll(`[data-guardar="${chave}"]`).forEach((b) => b.setAttribute("aria-pressed", sel.includes(chave)));
   }
 
-  function abrir(codigo) {
-    const m = modelos.find((x) => x.codigo === codigo); if (!m) return;
-    atual = m;
-    const c = catDe(m.categoria_id), p = c?.pai_id ? catDe(c.pai_id) : null;
-    $("#fCodigo").textContent = m.codigo;
-    $("#fCat").textContent = "· " + [p?.nome, c?.nome].filter(Boolean).join(" · ");
-    $("#fNome").textContent = m.nome;
-    $("#fDesc").textContent = m.descricao || "";
-    const fs = m.fotos.length ? m.fotos.map((f) => foto(f.caminho)) : [placeholder(m.codigo)];
-    $("#carrossel").innerHTML = fs.map((u, i) => `<img src="${u}" alt="${esc(m.nome)} — foto ${i + 1}" ${i ? 'loading="lazy"' : ""}>`).join("");
-    $("#carrossel").scrollLeft = 0;
-    const multi = fs.length > 1;
+  // ---------- Ficha (visualizador peça a peça) ----------
+  function actualizarFicha() {
+    const p = atual;
+    const c = catDe(p.categoria_id), pai = c?.pai_id ? catDe(c.pai_id) : null;
+    $("#fCodigo").textContent = "Ref. " + p.ref;
+    $("#fCat").textContent = "· " + [pai?.nome, c?.nome].filter(Boolean).join(" · ");
+    $("#fNome").textContent = p.nome;
+    $("#fDesc").textContent = p.descricao || "";
+    $("#fZap").lastChild.textContent = "Pedir orçamento desta peça";
+    $("#fZap").href = zap(msgUma(p));
+    const g = sel.includes(p.chave);
+    $("#fGuardar").setAttribute("aria-pressed", g);
+    $("#fGuardar").textContent = g ? "♥ Escolhida · tocar para tirar" : "♡ Escolher esta e continuar a ver";
+    const i = lista.indexOf(p);
+    $("#contador").textContent = `${i + 1} / ${lista.length}`;
+    history.replaceState(null, "", "#p-" + p.chave);
+  }
+
+  function abrir(i) {
+    if (!lista[i]) return;
+    $("#carrossel").innerHTML = lista.map((p, j) => `<img src="${Math.abs(j - i) < 3 ? foto(p.caminho) : ""}" data-src="${foto(p.caminho)}" alt="${esc(p.nome)} ${esc(p.ref)}">`).join("");
+    const multi = lista.length > 1;
     $("#contador").hidden = !multi; $("#setaEsq").hidden = !multi; $("#setaDir").hidden = !multi;
-    $("#contador").textContent = `1 / ${fs.length}`;
-    $("#fZap").href = zap(msgUm(m));
-    desenharSel();
     if (!$("#ficha").open) $("#ficha").showModal();
-    history.replaceState(null, "", "#m-" + m.codigo);
+    const el = $("#carrossel");
+    el.style.scrollSnapType = "none";
+    el.scrollLeft = i * el.clientWidth;
+    el.style.scrollSnapType = "";
+    atual = lista[i];
+    carregarVizinhas(i);
+    actualizarFicha();
+  }
+  function carregarVizinhas(i) {
+    const imgs = $("#carrossel").children;
+    for (let j = Math.max(0, i - 2); j <= Math.min(imgs.length - 1, i + 2); j++) if (!imgs[j].getAttribute("src")) imgs[j].src = imgs[j].dataset.src;
   }
 
   $("#carrossel").addEventListener("scroll", () => {
-    const el = $("#carrossel"); const n = el.children.length;
-    const i = Math.round(el.scrollLeft / el.clientWidth) + 1;
-    $("#contador").textContent = `${Math.min(i, n)} / ${n}`;
+    const el = $("#carrossel");
+    const i = Math.round(el.scrollLeft / el.clientWidth);
+    if (lista[i] && lista[i] !== atual) { atual = lista[i]; carregarVizinhas(i); actualizarFicha(); }
   }, { passive: true });
   $("#setaEsq").onclick = () => $("#carrossel").scrollBy({ left: -$("#carrossel").clientWidth, behavior: "smooth" });
   $("#setaDir").onclick = () => $("#carrossel").scrollBy({ left: $("#carrossel").clientWidth, behavior: "smooth" });
@@ -356,12 +376,12 @@
     if (!t) return;
     if (t.dataset.raiz !== undefined) irPara(t.dataset.raiz);
     else if (t.dataset.tipo !== undefined) irPara(t.dataset.tipo || raiz?.slug || "");
-    else if (t.dataset.abrir) abrir(t.dataset.abrir);
+    else if (t.dataset.abrir !== undefined) abrir(+t.dataset.abrir);
     else if (t.dataset.guardar) { e.stopPropagation(); alternar(t.dataset.guardar); }
     else if (t.dataset.tirar) alternar(t.dataset.tirar);
     else if (t.dataset.fechar !== undefined) t.closest("dialog").close();
   });
-  $("#fGuardar").onclick = () => atual && alternar(atual.codigo);
+  $("#fGuardar").onclick = () => atual && alternar(atual.chave);
   $("#verLista").onclick = () => $("#lista").showModal();
   $("#ficha").addEventListener("close", () => { atual = null; history.replaceState(null, "", tipo ? "#" + tipo.slug : raiz ? "#" + raiz.slug : location.pathname); });
   document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
@@ -373,12 +393,23 @@
       document.title = `Catálogo · ${loja.nome}`;
       [cats, modelos] = await Promise.all([
         api(`cat_categorias?loja_id=eq.${loja.id}&select=id,pai_id,nome,slug,ordem&order=ordem`),
-        api(`cat_modelos?loja_id=eq.${loja.id}&select=id,codigo,nome,descricao,categoria_id,ordem,criado_em,cat_fotos(caminho,ordem)&order=ordem.asc,criado_em.desc`),
+        api(`cat_modelos?loja_id=eq.${loja.id}&select=id,codigo,nome,descricao,categoria_id,ordem,criado_em,cat_fotos(caminho,ordem,numero)&order=ordem.asc,criado_em.desc`),
       ]);
-      modelos.forEach((m) => { m.fotos = (m.cat_fotos || []).sort((a, b) => a.ordem - b.ordem); });
+      // Cada foto passa a ser uma peça com referência própria: CÓDIGO/NÚMERO (ex.: SOF-002/12)
+      pecas = [];
+      modelos.forEach((m) => (m.cat_fotos || []).sort((a, b) => a.ordem - b.ordem).forEach((f) => pecas.push({
+        chave: `${m.codigo}.${f.numero}`, ref: `${m.codigo}/${f.numero}`, codigo: m.codigo, numero: f.numero,
+        nome: m.nome, descricao: m.descricao, categoria_id: m.categoria_id, caminho: f.caminho,
+      })));
       const h = decodeURIComponent(location.hash.slice(1));
-      if (h.startsWith("m-")) { const m = modelos.find((x) => x.codigo === h.slice(2)); irPara(m ? (catDe(m.categoria_id)?.slug || "") : ""); if (m) abrir(m.codigo); }
-      else irPara(h);
+      if (h.startsWith("p-")) {
+        const p = peca(h.slice(2));
+        irPara(p ? (catDe(p.categoria_id)?.slug || "") : "");
+        if (p) abrir(lista.indexOf(p));
+      } else if (h.startsWith("m-")) {
+        const m = modelos.find((x) => x.codigo === h.slice(2));
+        irPara(m ? (catDe(m.categoria_id)?.slug || "") : "");
+      } else irPara(h);
       desenharSel();
     } catch (err) {
       console.error(err);

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Peças escolhidas · Toque Africano</title>
+<meta property="og:title" content="Peças escolhidas · Toque Africano">
+<meta property="og:description" content="Fotos e referências das peças escolhidas no catálogo.">
+<meta property="og:image" content="logo.webp">
+<meta name="theme-color" content="#036879">
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  :root{--teal:#036879;--laranja:#F8530A;--amarelo:#F9D90D;--terra:#E24A07;--areia:#E8F2F3;--creme:#F7FAFA;--castanho:#0F3A44;--cinza:#5B7378;--linha:#D3E3E5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--creme);color:var(--castanho);-webkit-font-smoothing:antialiased}
+  header{background:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--teal) 0 60%,var(--laranja) 60% 85%,var(--amarelo) 85%)}
+  header img{height:46px;width:auto}
+  header a{font-size:13px;color:var(--teal);font-weight:700}
+  main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  h1{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:22px;color:var(--teal)}
+  .sub{color:var(--cinza);font-size:14px;margin-top:4px}
+  .peca{background:#fff;border:1px solid var(--linha);border-radius:16px;overflow:hidden;margin-top:16px}
+  .peca img{width:100%;max-height:78vh;object-fit:contain;background:#0B2B33;display:block}
+  .info{padding:12px 14px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .n{font-family:Montserrat,system-ui,sans-serif;font-weight:800;color:#fff;background:var(--laranja);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:13px;flex:none}
+  .t{flex:1}
+  .ref{font-size:16px;font-weight:700;color:var(--terra);letter-spacing:.4px}
+  .nome{font-size:14px;color:var(--cinza);margin-top:2px}
+  .acc{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
+  .acc a{font-size:13px;font-weight:700;color:var(--teal);border:1.5px solid var(--teal);border-radius:10px;padding:8px 12px;text-decoration:none}
+  .vazio{text-align:center;color:var(--cinza);padding:60px 10px}
+  .procura{display:flex;gap:8px;margin-top:14px}
+  .procura input{flex:1;font:inherit;border:1.5px solid var(--linha);border-radius:12px;padding:11px 12px;text-transform:uppercase}
+  .procura button{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:0 16px}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Toque Africano">
+  <a href="./">Ver catálogo</a>
+</header>
+<main>
+  <h1 id="titulo">Peças escolhidas</h1>
+  <p class="sub" id="sub">A carregar…</p>
+  <form class="procura" id="procura">
+    <input id="ref" placeholder="Procurar ref., ex.: SOF-002/12" aria-label="Procurar referência">
+    <button>Ver</button>
+  </form>
+  <div id="lista"></div>
+</main>
+<script>
+(async () => {
+  const C = window.CATALOGO;
+  const $ = (s) => document.querySelector(s);
+  const foto = (c) => `${C.supabaseUrl}/storage/v1/object/public/${C.bucket}/${c}`;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const api = async (p) => { const r = await fetch(`${C.supabaseUrl}/rest/v1/${p}`, { headers: { apikey: C.chavePublica } }); if (!r.ok) throw new Error(); return r.json(); };
+
+  // Aceita "SOF-002.12", "SOF-002/12" ou "sof-002 12"
+  const norm = (k) => { const m = String(k).trim().toUpperCase().match(/^([A-Z]{2,4}-\d{1,4})[.\/\s-]+(\d{1,4})$/); return m ? { codigo: m[1], numero: +m[2] } : null; };
+
+  $("#procura").onsubmit = (e) => {
+    e.preventDefault();
+    const k = norm($("#ref").value);
+    if (!k) { $("#ref").focus(); return; }
+    location.hash = `${k.codigo}.${k.numero}`;
+  };
+  window.addEventListener("hashchange", mostrar);
+
+  let loja;
+  async function mostrar() {
+    const chaves = decodeURIComponent(location.hash.slice(1)).split(",").map(norm).filter(Boolean);
+    if (!chaves.length) { $("#sub").textContent = "Nenhuma peça neste link. Procure por referência."; $("#lista").innerHTML = ""; return; }
+    try {
+      if (!loja) [loja] = await api(`cat_lojas?slug=eq.${C.loja}&select=id,nome`);
+      const codigos = [...new Set(chaves.map((k) => k.codigo))];
+      const ms = await api(`cat_modelos?loja_id=eq.${loja.id}&codigo=in.(${codigos.map(encodeURIComponent).join(",")})&select=codigo,nome,cat_categorias(nome),cat_fotos(caminho,numero)`);
+      const itens = chaves.map((k) => {
+        const m = ms.find((x) => x.codigo === k.codigo);
+        const f = m?.cat_fotos.find((x) => x.numero === k.numero);
+        return { ...k, m, f };
+      });
+      const n = itens.length;
+      $("#titulo").textContent = n === 1 ? "Peça escolhida" : `${n} peças escolhidas`;
+      $("#sub").textContent = "Fotos e referências enviadas pelo cliente.";
+      $("#lista").innerHTML = itens.map((it, i) => {
+        const ref = `${it.codigo}/${it.numero}`;
+        if (!it.f) return `<div class="peca"><div class="info"><span class="n">${i + 1}</span><div class="t"><div class="ref">Ref. ${esc(ref)}</div><div class="nome">Esta foto já não está no catálogo.</div></div></div></div>`;
+        return `<div class="peca">
+          <img src="${foto(it.f.caminho)}" alt="${esc(it.m.nome)} ${esc(ref)}" loading="${i < 2 ? "eager" : "lazy"}">
+          <div class="info"><span class="n">${i + 1}</span><div class="t"><div class="ref">Ref. ${esc(ref)}</div><div class="nome">${esc(it.m.nome)} · ${esc(it.m.cat_categorias?.nome || "")}</div></div></div>
+          <div class="acc"><a href="${foto(it.f.caminho)}" target="_blank" rel="noopener">Abrir foto</a><a href="./#p-${it.codigo}.${it.numero}">Ver no catálogo</a></div>
+        </div>`;
+      }).join("");
+    } catch {
+      $("#sub").textContent = "Não foi possível carregar. Verifique a ligação à internet.";
+    }
+  }
+  mostrar();
+})();
+</script>
+</body>
+</html>
